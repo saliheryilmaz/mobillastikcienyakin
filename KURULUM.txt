@@ -1,0 +1,28 @@
+VERCEL YAYINI
+
+1. ZIP dosyasını açıp site klasörünü Git deposuna koyun. Vercel'e depoyu içe aktarın ve Root Directory olarak package.json ile vercel.json dosyalarının bulunduğu klasörü seçin. Framework Preset için Other seçin. Projedeki vercel.json derleme komutunu npm run build, çıktı klasörünü dist olarak ayarlar.
+2. Sitenin varsayılan telefon numarası +90 534 393 70 54'tür. Başka bir servis numarası kullanmanız gerekirse Production ortamında SERVICE_PHONE değerini +90 ile başlayan 10 haneli ulusal numaraya ayarlayın (örnek biçim +905343937054). İşletme kesintisiz hizmeti teyit ettiğinde SERVICE_24H değerini true yapın. Değişkenleri kaydedince yeniden dağıtın.
+3. Domains bölümüne mobillastikcienyakin.com.tr alan adını ekleyin. Alan adı sağlayıcısında Vercel'in proje için gösterdiği DNS kayıtlarını girin. www adresini de kullanacaksanız ana alan adına yönlendirin.
+4. HTTPS çalıştığında ana sayfayı, bölge ve hizmet sayfalarını, iletişim sayfasını ve her iki Kuzey Marmara adresini telefonda açın. Servisi ara düğmesiyle işletmeye bir test araması yapın. Hizmet kapsamını ve çalışma saatlerini işletmeyle kontrol edin.
+5. Search Console'da alan adı mülkünü doğrulayın. Site Haritaları bölümüne https://mobillastikcienyakin.com.tr/sitemap.xml adresini ekleyin. URL Denetimi ile ana sayfa ve kampanya sayfalarını kontrol edin.
+6. Kampanyaları ayrı kampanyalar.txt dosyasındaki ayarlarla oluşturun. Telefon bağlantılarındaki data-contact="phone" seçicisi üzerinden kendi Google Ads dönüşüm işleminize telefon tıklaması bağlayabilirsiniz. WhatsApp tıklamasını ayrı ölçmek için data-contact="whatsapp" seçicisini kullanın. Etiketi kurduktan sonra test cihazında bir tıklamanın bir kez kaydedildiğini doğrulayın.
+
+ÇALIŞMALAR GALERİSİ
+
+Gerçek çalışma fotoğrafını site/assets/calismalar/ klasörüne kopyalayın. site/calismalar.json dosyasına her fotoğraf için bir kayıt ekleyin. image alanına yalnızca dosyanın uzantısıyla birlikte adını yazın. title kısa başlık, description fotoğrafta görülen gerçek işlemin açıklamasıdır. Aşağıdaki kayıt biçimini kendi dosya ve iş bilgilerinizle doldurun.
+
+[
+  {
+    "image": "stepne-montaji.jpg",
+    "title": "Stepne montajı",
+    "description": "Hasarlı tekerlek söküldükten sonra aracın stepnesi takıldı."
+  }
+]
+
+İkinci kaydı eklerken iki nesne arasına virgül koyun. Fotoğrafları ve calismalar.json değişikliğini birlikte kaydedip yeniden derleyin. Kayıt yokken [] bırakın. Boş galeri noindex olarak üretilir. İlk fotoğraf eklendiğinde galeri sayfasını ve fotoğrafını yayındaki alan adında kontrol edin.
+
+YEREL TEST VE ÖNİZLEME
+
+site klasöründe Node.js ile npm test komutunu çalıştırın.
+npm run build ile önizleme dosyalarını üretin.
+python3 -m http.server 8000 --directory dist komutundan sonra http://localhost:8000/ adresini açın.
