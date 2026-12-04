@@ -16,8 +16,7 @@ for(const g of gallery){
 }
 const esc=t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const link=(url,label)=>`<a href="/${url}/">${label}</a>`;
-const mark='<span class="mark" aria-hidden="true">///</span>';
-const brand=`<a class="brand" href="/" aria-label="Mobil Lastikçi İstanbul ana sayfa">${mark}<span>MOBİL<strong>LASTİKÇİ</strong></span></a>`;
+const brand=`<a class="brand" href="/" aria-label="Mobil Lastikçi İstanbul ana sayfa"><img class="brand-icon" src="/assets/logo.svg" width="42" height="42" alt=""><span class="brand-title">MOBİL<strong>LASTİKÇİ</strong></span></a>`;
 const dial=`<a class="dial" data-contact="phone" href="tel:${phone}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 3 4-1 3 5-3 3c1 3 3 5 6 6l3-3 5 3-1 4c-1 3-7 2-12-2S1 7 4 3Z"/></svg>${number}</a>`;
 function photo(filename, attributes=''){
  const small=filename.replace('.jpg','-small.jpg');
@@ -52,7 +51,7 @@ await mkdir(out,{recursive:true});await cp(path.join(root,'assets'),path.join(ou
 for(const p of pages){
  const url=base+'/'+(p.slug?p.slug+'/':'');
  const json={'@context':'https://schema.org','@type':p.type,name:p.title,url,description:p.desc,...(p.type==='Service'?{areaServed:'İstanbul',provider:{'@type':'Organization',name:'Mobil Lastikçi İstanbul',telephone:phone,url:base}}:{})};
- const html=`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${p.title}</title><meta name="description" content="${p.desc}"><link rel="canonical" href="${url}">${p.index?'':'<meta name="robots" content="noindex,follow">'}<meta property="og:title" content="${p.title}"><meta property="og:description" content="${p.desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}/assets/hero.jpg"><link rel="icon" href="/assets/icon.svg"><link rel="stylesheet" href="/assets/servis-v4.css"><script type="application/ld+json">${JSON.stringify(json)}</script></head><body><a class="skip" href="#icerik">İçeriğe geç</a>${header}<main id="icerik">${p.body}</main>${footer}</body></html>`;
+ const html=`<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${p.title}</title><meta name="description" content="${p.desc}"><link rel="canonical" href="${url}">${p.index?'':'<meta name="robots" content="noindex,follow">'}<meta property="og:title" content="${p.title}"><meta property="og:description" content="${p.desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base}/assets/hero.jpg"><link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/servis-v5.css"><script type="application/ld+json">${JSON.stringify(json)}</script></head><body><a class="skip" href="#icerik">İçeriğe geç</a>${header}<main id="icerik">${p.body}</main>${footer}</body></html>`;
  const dir=path.join(out,p.slug);await mkdir(dir,{recursive:true});await writeFile(path.join(dir,'index.html'),html);
 }
 await writeFile(path.join(out,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n');
