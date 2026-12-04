@@ -4,19 +4,19 @@ import {execFileSync} from 'node:child_process';
 import {mkdtempSync,readFileSync,existsSync,cpSync,writeFileSync,mkdirSync} from 'node:fs';
 import path from 'node:path';
 import {tmpdir} from 'node:os';
-const dirs=['','anadolu-yakasi','avrupa-yakasi','anadolu-yakasi/kuzey-marmara','avrupa-yakasi/kuzey-marmara','yerinde-lastik-tamiri','mobil-lastik-degisimi','stepne-montaji','lastik-yol-yardimi','iletisim','calismalar'];
+const dirs=['','anadolu-yakasi','avrupa-yakasi','anadolu-yakasi/kuzey-marmara','avrupa-yakasi/kuzey-marmara','yerinde-lastik-tamiri','mobil-lastik-degisimi','stepne-montaji','lastik-yol-yardimi','iletisim','calismalar','servis-ucreti','anadolu-yakasi/ilceler','avrupa-yakasi/ilceler'];
 const build=(env={},cwd=process.cwd())=>{
  const out=mkdtempSync(path.join(tmpdir(),'site-qa-'));
  execFileSync(process.execPath,['build.mjs'],{cwd,env:{...process.env,SITE_OUTPUT:out,VERCEL_ENV:'production',SERVICE_PHONE:'',SERVICE_24H:'false',...env},stdio:'pipe'});
  return out;
 };
-test('11 sayfa, bağlantılar, görseller, numara ve SEO',()=>{
+test('14 sayfa, bağlantılar, görseller, numara ve SEO',()=>{
  const out=build(), titles=new Set(),desc=new Set();
  const read=file=>readFileSync(path.join(out,file),'utf8');
  const sitemap=read('sitemap.xml');
  for(const dir of dirs){
  const html=read(path.join(dir,'index.html'));
- const url='https://mobillastikcienyakin.com.tr/'+(dir?dir+'/':'');
+ const url='https://www.mobillastikcienyakin.com.tr/'+(dir?dir+'/':'');
  assert.ok(html.includes('rel="canonical" href="'+url+'"'));
  const noindex=html.includes('content="noindex,follow"');
  assert.equal(sitemap.includes('<loc>'+url+'</loc>'),!noindex);
@@ -39,7 +39,7 @@ test('11 sayfa, bağlantılar, görseller, numara ve SEO',()=>{
  assert.ok(existsSync(file),ref);if(id)assert.ok(readFileSync(file,'utf8').includes('id="'+id+'"'),ref);
  }
  }
- assert.equal(titles.size,11);assert.equal(desc.size,11);assert.ok(read('robots.txt').includes('sitemap.xml'));
+ assert.equal(titles.size,dirs.length);assert.equal(desc.size,dirs.length);assert.ok(read('robots.txt').includes('sitemap.xml'));
 });
 test('galeriye çalışma ekleme ve hatalı dosya kontrolü',()=>{
  const cwd=mkdtempSync(path.join(tmpdir(),'gallery-qa-'));

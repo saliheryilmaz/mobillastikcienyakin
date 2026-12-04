@@ -8,3 +8,8 @@ export const regions=[
  {slug:'anadolu-yakasi',name:'Anadolu Yakası',intro:'Kadıköy’den Pendik’e, Anadolu Yakası’nda lastik tamiri ve değişimi için konumunuza servis uygunluğunu öğrenin.',detail:'D-100 veya TEM üzerindeyseniz Ankara ya da İstanbul yönünü ve en son geçtiğiniz çıkışı bildirin. Mahalle içinde ilçe, cadde adı ve yakındaki bir yapı yeterli bir başlangıçtır.',highway:'Beykoz ve Anadolu yakasındaki bağlantı yollarında son geçtiğiniz kavşağı belirtin. Köprü yaklaşımında Avrupa yönünde mi, Anadolu içine doğru mu ilerlediğinizi söyleyin.'},
  {slug:'avrupa-yakasi',name:'Avrupa Yakası',intro:'Beşiktaş, Kağıthane, Başakşehir ve çevresinde yerinde lastik servisi için ilçe ve mahalle bilginizle arayın.',detail:'Şehir içindeki yan yollar ve ana yollar birbirine yakın görünebilir. Ekibe hangi yolda olduğunuzu, seyir yönünü ve yakınınızdaki üst geçidi veya kavşağı söyleyin.',highway:'Arnavutköy ve Çatalca çevresindeki bağlantılarda Edirne yönünde mi, köprü yönünde mi ilerlediğinizi paylaşın. Yakındaki gişe veya çıkış adı ekibin erişim yolunu belirlemesine yardımcı olur.'}
 ];
+
+export const districts = {
+ 'anadolu-yakasi': ['Adalar','Ataşehir','Beykoz','Çekmeköy','Kadıköy','Kartal','Maltepe','Pendik','Sancaktepe','Sultanbeyli','Şile','Tuzla','Ümraniye','Üsküdar'],
+ 'avrupa-yakasi': ['Arnavutköy','Avcılar','Bağcılar','Bahçelievler','Bakırköy','Başakşehir','Bayrampaşa','Beşiktaş','Beylikdüzü','Beyoğlu','Büyükçekmece','Çatalca','Esenler','Esenyurt','Eyüpsultan','Fatih','Gaziosmanpaşa','Güngören','Kağıthane','Küçükçekmece','Sarıyer','Silivri','Sultangazi','Şişli','Zeytinburnu']
+};
